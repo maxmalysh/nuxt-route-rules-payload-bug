@@ -9,9 +9,9 @@ export default defineNuxtConfig({
 
   routeRules: {
     // ❌ BUG: causes "No match found" for _payload.json on client-side navigation
-    '/:coin/about': { cache: { swr: true, maxAge: 180, staleMaxAge: 28800 } },
+    '/:slug/about': { cache: { swr: true, maxAge: 180, staleMaxAge: 28800 } },
 
-    // ✅ WORKS: identical rule but with two dynamic segments before static segment
-    '/:locale/:coin/about': { cache: { swr: true, maxAge: 180, staleMaxAge: 28800 } },
+    // ✅ WORKS: identical rule but with two dynamic segments before the static segment
+    '/:locale/:slug/about': { cache: { swr: true, maxAge: 180, staleMaxAge: 28800 } },
   },
 })
